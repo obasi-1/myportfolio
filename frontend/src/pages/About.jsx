@@ -51,16 +51,57 @@ const About = () => {
 
   const certs = [
     {
-      id: 0, title: "Full Stack Development Virtual Internship", issuer: "CodeAlpha", dateIssued: "October 2026",
-      image: "/codealpha.jpg", skills: ["Full Stack Development", "Adaptability", "Collaboration"], verified: true
+      id: 0,
+      title: "Career Preparation Program",
+      issuer: "OctoPrep",
+      dateIssued: "December 2026",
+      image: "/octoprep.png",
+      skills: ["Technical Interviews", "Career Readiness", "System Design Prep", "Communication"],
+      verified: true,
+      credentialId: "e0e62bde-19a0-4b78-80cc-b6d585961443",
+      verifyUrl: "https://octoprep.ai/certificate/e0e62bde-19a0-4b78-80cc-b6d585961443"
     },
     {
-      id: 1, title: "Software Engineering: ProDev Backend", issuer: "ALX Africa", dateIssued: "October 2025",
-      image: "/alx-prodev.png", skills: ["Backend Architecture", "Python", "Django", "PostgreSQL"], verified: true
+      id: 1,
+      title: "Introduction to AI and LLMs",
+      issuer: "Cyberiad Labs",
+      dateIssued: "November 2026",
+      image: "/cyberiad-ai.png",
+      skills: ["AI Fundamentals", "LLMs", "Prompt Engineering", "AI Systems"],
+      verified: true,
+      credentialId: "CYB-74DHCPQCMWJA",
+      verifyUrl: "https://cyberiadlabs.com/certificates/CYB-74DHCPQCMWJA"
     },
     {
-      id: 2, title: "Professional Foundations", issuer: "ALX Africa", dateIssued: "June 2025",
-      image: "/alx-foundations.png", skills: ["Communication", "Problem Solving", "Professionalism", "Soft Skills"], verified: true
+      id: 2,
+      title: "Full Stack Development Virtual Internship",
+      issuer: "CodeAlpha",
+      dateIssued: "October 2026",
+      image: "/codealpha.jpg",
+      skills: ["Full Stack Development", "Adaptability", "Collaboration"],
+      verified: true
+    },
+    {
+      id: 3,
+      title: "Software Engineering: ProDev Backend",
+      issuer: "ALX Africa",
+      dateIssued: "October 2025",
+      image: "/alx-prodev.png",
+      skills: ["Backend Architecture", "Python", "Django", "PostgreSQL"],
+      verified: true,
+      credentialId: "XYTyN3827x",
+      verifyUrl: "https://savanna.alxafrica.com/certificates/XYTyN3827x"
+    },
+    {
+      id: 4,
+      title: "Professional Foundations",
+      issuer: "ALX Africa",
+      dateIssued: "June 2025",
+      image: "/alx-foundations.png",
+      skills: ["Communication", "Problem Solving", "Professionalism", "Soft Skills"],
+      verified: true,
+      credentialId: "XBL8rGyR5P",
+      verifyUrl: "https://savanna.alxafrica.com/certificates/XBL8rGyR5P"
     }
   ];
 
@@ -211,7 +252,7 @@ const About = () => {
         </div>
       </section>
 
-      {selectedCert && (
+     {selectedCert && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 animate-[fadeIn_0.2s_ease-in-out]">
           <div className="absolute inset-0 bg-black/90 backdrop-blur-sm cursor-pointer" onClick={() => setSelectedCert(null)}></div>
           <div className="relative w-full max-w-5xl bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl z-10 max-h-[90vh] overflow-y-auto md:overflow-hidden">
@@ -221,7 +262,7 @@ const About = () => {
             <div className="w-full md:w-3/5 bg-gray-50 dark:bg-[#111] p-4 flex items-center justify-center min-h-[250px]">
               <img src={selectedCert.image} alt={selectedCert.title} className="max-w-full max-h-[70vh] object-contain rounded-xl shadow-lg border border-gray-200 dark:border-gray-800/50" />
             </div>
-            <div className="w-full md:w-2/5 p-6 md:p-12 flex flex-col justify-center">
+            <div className="w-full md:w-2/5 p-6 md:p-10 flex flex-col justify-center md:overflow-y-auto">
               <span className="text-blue-600 dark:text-blue-500 text-[10px] font-bold tracking-widest uppercase mb-3">Professional</span>
               <h3 className="text-2xl font-black text-gray-900 dark:text-white mb-6 leading-tight">{selectedCert.title}</h3>
               <div className="grid grid-cols-2 gap-4 mb-8">
@@ -242,6 +283,27 @@ const About = () => {
                   ))}
                 </div>
               </div>
+
+              {selectedCert.credentialId && (
+                <div className="mt-6">
+                  <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">Credential ID</p>
+                  <p className="text-xs font-mono font-medium text-gray-900 dark:text-white break-all">{selectedCert.credentialId}</p>
+                </div>
+              )}
+
+              {selectedCert.verifyUrl && (
+                <a
+                  href={selectedCert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center justify-center gap-2 bg-blue-600 text-white text-xs font-bold px-5 py-3 rounded-xl hover:bg-blue-700 transition-colors w-full sm:w-max shadow-lg shadow-blue-900/20"
+                >
+                  Verify Credential
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              )}
             </div>
           </div>
         </div>
