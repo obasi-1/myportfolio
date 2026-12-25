@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import TechStack from '../components/TechStack';
+import GitHubActivity from '../components/GitHubActivity';
 
 const TypewriterText = ({ text, delay = 0, speed = 50 }) => {
   const [displayText, setDisplayText] = useState('');
@@ -261,7 +263,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 md:px-8 mt-20 md:mt-24 pt-16 md:pt-20 border-t border-gray-200 dark:border-gray-800">
+      <section className="max-w-7xl mx-auto px-6 md:px-8 mt-14 md:mt-16 pt-16 md:pt-20 border-t border-gray-200 dark:border-gray-800">
         <div className="text-center mb-12 md:mb-16">
           <span className="text-blue-600 dark:text-blue-500 font-bold tracking-widest uppercase text-xs flex items-center justify-center gap-2 mb-4">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
@@ -308,65 +310,13 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 md:px-8 mt-20 pt-16 border-t border-gray-800">
-        <div className="text-center mb-12">
-          <span className="text-blue-600 dark:text-blue-500 font-bold tracking-widest uppercase text-xs flex items-center justify-center gap-2 mb-4">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
-            TOOLKIT
-          </span>
-          <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight mb-12">Technologies I Work With</h2>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <h3 className="text-gray-900 dark:text-white font-bold text-lg mb-6 flex items-center gap-3">
-              <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4" /></svg>
-              Backend Core
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Python</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Django</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Django REST Framework</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">REST APIs</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">LLM Integration</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">WebSockets</span>
-            </div>
-          </div>
+      {/* Interactive Tabbed Tech Stack */}
+      <TechStack />
 
-          <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <h3 className="text-gray-900 dark:text-white font-bold text-lg mb-6 flex items-center gap-3">
-              <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
-              Data & Systems
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">PostgreSQL</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">SQLite</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Relational Schemas</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">UniSim</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Process Simulation</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Quantitative Analysis</span>
-            </div>
-          </div>
+      {/* Live GitHub Contribution Heatmap */}
+      <GitHubActivity />
 
-          <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <h3 className="text-gray-900 dark:text-white font-bold text-lg mb-6 flex items-center gap-3">
-              <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
-              DevOps & Tools
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Docker</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Git & GitHub</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Render</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Vercel</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Postman</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">Linux / Bash</span>
-              <span className="border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] text-gray-700 dark:text-gray-300 text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm dark:shadow-none">React (Frontend)</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PHASE 3: Featured Projects Section (Uniform Grid Layout) */}
+      {/* Featured Projects Section */}
       <section id="projects-grid" className="max-w-7xl mx-auto px-6 md:px-8 mt-20 md:mt-24 border-t border-gray-200 dark:border-gray-800 pt-16 md:pt-20 pb-20">
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
@@ -379,7 +329,6 @@ const Home = () => {
           </Link>
         </div>
         
-        {/* Reverted to the standard 3-column grid layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
             <Link 
