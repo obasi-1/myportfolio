@@ -23,7 +23,29 @@ const TypewriterText = ({ text, delay = 0, speed = 50 }) => {
 };
 
 const Home = () => {
-  // Hardcoded featured projects for instant zero-latency loading
+  const stats = [
+    {
+      value: "5+",
+      label: "Shipped Systems & APIs",
+      detail: "Buildora, Trimly, and production backends"
+    },
+    {
+      value: "5",
+      label: "Verified Certifications",
+      detail: "ALX, CodeAlpha, Cyberiad Labs & OctoPrep"
+    },
+    {
+      value: "2",
+      label: "Engineering Internships",
+      detail: "Backend & full-stack engineering roles"
+    },
+    {
+      value: "25+",
+      label: "Live API Endpoints",
+      detail: "Documented & deployed across projects"
+    }
+  ];
+
   const projects = [
     {
       id: 1,
@@ -57,84 +79,187 @@ const Home = () => {
 
   return (
     <div className="animate-[fadeIn_0.5s_ease-in-out]">
-      <main className="max-w-7xl mx-auto px-6 md:px-8 pt-12 md:pt-20 pb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 items-center">
+      <main className="max-w-7xl mx-auto px-6 md:px-8 pt-6 md:pt-12 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 items-center">
           
           <div className="lg:col-span-7 text-left">
-            <div className="flex flex-wrap items-center gap-2 text-blue-600 dark:text-blue-500 text-[10px] md:text-xs font-bold tracking-widest uppercase mb-6">
-              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
-              <span>Backend Software Engineer • Chem Eng Alumni</span>
-            </div>
-
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6 leading-[1.1] min-h-[90px] md:min-h-[160px]">
+            <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-gray-900 dark:text-white mb-5 leading-[1.08] min-h-[115px] md:min-h-[145px]">
               <TypewriterText text="Backend Software Engineer." delay={100} speed={50} /> <br/>
               <span className="text-blue-600 dark:text-blue-500 border-b-4 border-blue-600 dark:border-blue-500">
                 <TypewriterText text="I engineer reliable systems." delay={1400} speed={50} />
               </span>
             </h1>
 
-            <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-8 max-w-xl">
-              I build reliable backend systems, robust APIs, and scalable software solutions. Leveraging my background in Chemical Engineering, I apply analytical, first-principles thinking to software architecture—designing data models and server-side infrastructure that stay up under pressure.
+            <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-xl">
+              I build backend systems that <strong className="text-gray-900 dark:text-white font-semibold">hold up under pressure</strong>. Applying first-principles thinking from Chemical Engineering, I own architecture from schema to deployment—shipping reliable APIs and infrastructure built to last.
             </p>
 
-            <div className="flex items-center gap-3 text-xs md:text-sm font-medium text-gray-500 dark:text-gray-300 mb-8 md:mb-10">
-              <span className="relative flex h-3 w-3 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-6">
+              Python, Django, PostgreSQL, Docker, AI, and Automation
+            </p>
+
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm mb-7">
+              <span className="inline-flex items-center gap-2 font-semibold text-gray-900 dark:text-white">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                Open to remote roles
               </span>
-              Open to remote roles • UTC+1 (Calabar) 
+              <span className="text-gray-500 dark:text-gray-400">
+                UTC+1: full overlap with European hours
+              </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
               <Link 
                 to="/my-work" 
                 onClick={() => window.scrollTo(0, 0)}
-                className="flex items-center justify-center gap-2 bg-blue-600 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-700 transition-all w-full sm:w-auto"
+                className="flex items-center justify-center gap-2 bg-blue-600 text-white px-7 py-3 rounded-xl font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-700 transition-all w-full sm:w-auto text-sm"
               >
                 View my work
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
               </Link>
-              
-              <a href="https://portfolio-backend-dvyu.onrender.com/api/docs/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-3.5 rounded-xl font-bold hover:bg-gray-800 dark:hover:bg-gray-100 transition-all w-full sm:w-auto shadow-md">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
-                API Docs
-              </a>
 
-              <Link to="/resume" onClick={() => window.scrollTo(0, 0)} className="flex items-center justify-center gap-2 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 px-8 py-3.5 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all w-full sm:w-auto">
+              <Link to="/resume" onClick={() => window.scrollTo(0, 0)} className="flex items-center justify-center gap-2 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 px-7 py-3 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all w-full sm:w-auto text-sm">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-                Resume
+                Read my resume
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative mt-12 lg:mt-0 flex justify-center items-center w-full">
-            <div className="relative w-full max-w-[280px] sm:max-w-[320px] animate-[floating_4s_ease-in-out_infinite] group">
-              <style>{`
-                @keyframes floating {
-                  0%, 100% { transform: translateY(0); }
-                  50% { transform: translateY(-15px); }
-                }
-              `}</style>
-              
-              <div className="absolute -top-8 md:-top-10 right-0 text-[10px] md:text-xs text-gray-500 dark:text-gray-300 tracking-[0.25em] uppercase font-mono text-right font-semibold z-10">
-               Obasi-sam Otei  <br/> A Quiet Mind
-              </div>
-              
-              <div className="relative rounded-[2rem] overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111] aspect-[4/5] shadow-2xl transition-all duration-500 group-hover:border-blue-500/50 group-hover:shadow-blue-900/20">
-                <img 
-                  src="/profile.jpg" 
-                  alt="Obasi-sam" 
-                  className="w-full h-full object-cover opacity-90 transition-transform duration-700 ease-in-out group-hover:scale-105" 
-                  onError={(e) => e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'} 
-                />
-                <div className="absolute bottom-4 md:bottom-6 left-4 md:left-6 flex flex-col gap-2">
-                  <span className="bg-white/80 dark:bg-black/80 backdrop-blur-md border border-gray-200 dark:border-gray-700 text-blue-600 dark:text-blue-400 text-[9px] md:text-[10px] font-black px-3 py-1.5 rounded-lg w-max uppercase tracking-widest shadow-lg">Systems</span>
+          <div className="lg:col-span-5 flex flex-col items-center lg:items-end mt-6 lg:mt-0">
+            <style>{`
+              @keyframes floating {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-12px); }
+              }
+            `}</style>
+
+            {/* Portrait + Vertical Social Rail floating together */}
+            <div className="flex flex-col sm:flex-row items-center gap-5 animate-[floating_4.5s_ease-in-out_infinite]">
+              {/* Scalloped Portrait + Caption */}
+              <div className="flex flex-col items-center">
+                <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] group">
+                  <svg
+                    viewBox="0 0 200 200"
+                    className="w-full h-full drop-shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+                    role="img"
+                    aria-label="Obasi-sam Otei portrait"
+                  >
+                    <defs>
+                      <clipPath id="portrait-scallop">
+                        <path d="M 68.2 23.3 A 40 40 0 0 1 131.8 23.3 A 40 40 0 0 1 176.7 68.2 A 40 40 0 0 1 176.7 131.8 A 40 40 0 0 1 131.8 176.7 A 40 40 0 0 1 68.2 176.7 A 40 40 0 0 1 23.3 131.8 A 40 40 0 0 1 23.3 68.2 A 40 40 0 0 1 68.2 23.3 Z" />
+                      </clipPath>
+                      <linearGradient id="scallop-border" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#9ca3af" stopOpacity="0.8" />
+                        <stop offset="50%" stopColor="#4b5563" stopOpacity="0.6" />
+                        <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.5" />
+                      </linearGradient>
+                      <linearGradient id="photo-vignette" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="60%" stopColor="#000000" stopOpacity="0" />
+                        <stop offset="100%" stopColor="#000000" stopOpacity="0.35" />
+                      </linearGradient>
+                    </defs>
+
+                    <path
+                      d="M 68.2 23.3 A 40 40 0 0 1 131.8 23.3 A 40 40 0 0 1 176.7 68.2 A 40 40 0 0 1 176.7 131.8 A 40 40 0 0 1 131.8 176.7 A 40 40 0 0 1 68.2 176.7 A 40 40 0 0 1 23.3 131.8 A 40 40 0 0 1 23.3 68.2 A 40 40 0 0 1 68.2 23.3 Z"
+                      className="fill-gray-200 dark:fill-[#111827]"
+                    />
+
+                    <image
+                      href="/profile.jpg"
+                      width="200"
+                      height="200"
+                      preserveAspectRatio="xMidYMid slice"
+                      clipPath="url(#portrait-scallop)"
+                    />
+
+                    {/* Subtle bottom vignette inside the scallop */}
+                    <rect
+                      width="200"
+                      height="200"
+                      fill="url(#photo-vignette)"
+                      clipPath="url(#portrait-scallop)"
+                    />
+
+                    {/* Thin gradient outline */}
+                    <path
+                      d="M 68.2 23.3 A 40 40 0 0 1 131.8 23.3 A 40 40 0 0 1 176.7 68.2 A 40 40 0 0 1 176.7 131.8 A 40 40 0 0 1 131.8 176.7 A 40 40 0 0 1 68.2 176.7 A 40 40 0 0 1 23.3 131.8 A 40 40 0 0 1 23.3 68.2 A 40 40 0 0 1 68.2 23.3 Z"
+                      fill="none"
+                      stroke="url(#scallop-border)"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </div>
+
+                <p className="mt-4 text-xs sm:text-sm font-medium tracking-wide text-gray-500 dark:text-gray-400">
+                  A Quiet Mind
+                </p>
+              </div>
+
+              {/* Vertical Social Rail */}
+              <div className="flex flex-row sm:flex-col items-center gap-3 sm:mb-8">
+                <a
+                  href="https://github.com/obasi-1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="w-10 h-10 rounded-full bg-gray-100 dark:bg-[#161b22] border border-gray-200 dark:border-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://linkedin.com/in/obasisamotei"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="w-10 h-10 rounded-full bg-gray-100 dark:bg-[#161b22] border border-gray-200 dark:border-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://x.com/De_obason"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
+                  className="w-10 h-10 rounded-full bg-gray-100 dark:bg-[#161b22] border border-gray-200 dark:border-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all"
+                >
+                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
         </div>
       </main>
+
+      {/* Stats Strip */}
+      <section className="max-w-7xl mx-auto px-6 md:px-8 mt-4 md:mt-8">
+        <div className="border-t border-gray-200 dark:border-gray-800 pt-8 md:pt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 lg:gap-x-0 lg:divide-x lg:divide-gray-200 dark:lg:divide-gray-800">
+          {stats.map((stat, index) => (
+            <div key={index} className="lg:px-8 lg:first:pl-0 lg:last:pr-0">
+              <p className="text-3xl md:text-4xl font-black tracking-tight text-gray-900 dark:text-white">
+                {stat.value}
+              </p>
+              <p className="text-xs md:text-sm font-semibold text-gray-700 dark:text-gray-300 mt-1.5">
+                {stat.label}
+              </p>
+              <p className="text-[11px] text-gray-500 mt-0.5">
+                {stat.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="max-w-7xl mx-auto px-6 md:px-8 mt-20 md:mt-24 pt-16 md:pt-20 border-t border-gray-200 dark:border-gray-800">
         <div className="text-center mb-12 md:mb-16">
