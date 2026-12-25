@@ -45,14 +45,23 @@ const Navbar = () => {
 
             {/* 1. LEFT SECTION */}
             <div className="flex-1 flex items-center">
-              <Link to="/" onClick={handleNavClick} className="group flex flex-col w-fit">
-                <span className="text-xl font-black text-gray-900 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors">
-                  A Quiet Mind
-                </span>
-                <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">
-                  Obasi-sam Otei
-                </span>
-              </Link>
+             <Link
+  to="/"
+  onClick={() => window.scrollTo(0, 0)}
+  className="flex items-center gap-3 shrink-0 group"
+>
+  <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-gray-300 dark:ring-gray-700 group-hover:ring-blue-500 transition-all">
+    <img
+      src="/profile.jpg"
+      alt="Obasi-sam Otei"
+      className="w-full h-full object-cover object-top scale-110"
+    />
+  </div>
+
+  <span className="text-sm sm:text-base font-extrabold tracking-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors whitespace-nowrap">
+    Obasi-sam Otei
+  </span>
+</Link>
             </div>
 
             {/* 2. CENTER SECTION */}

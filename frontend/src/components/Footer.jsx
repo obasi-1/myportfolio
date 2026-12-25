@@ -9,9 +9,21 @@ const Footer = () => {
           
           {/* Column 1: Brand & Socials */}
           <div className="md:col-span-12 lg:col-span-5">
-            <Link to="/" onClick={() => window.scrollTo(0, 0)} className="inline-block mb-4">
-              <span className="text-xl font-black text-gray-900 dark:text-white tracking-tight">Obasi-sam Otei</span>
-              <span className="block text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">A Quiet Mind</span>
+            <Link
+              to="/"
+              onClick={() => window.scrollTo(0, 0)}
+              className="inline-flex items-center gap-3 mb-4 group"
+            >
+              <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-gray-300 dark:ring-gray-700 group-hover:ring-blue-500 transition-all">
+                <img
+                  src="/profile.jpg"
+                  alt="Obasi-sam Otei"
+                  className="w-full h-full object-cover object-top scale-110"
+                />
+              </div>
+              <span className="text-xl font-black text-gray-900 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors whitespace-nowrap">
+                Obasi-sam Otei
+              </span>
             </Link>
             <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 max-w-sm">
               Backend Software Engineer. Python · Django · PostgreSQL · Docker · AI. Building reliable systems that scale and bridging first-principles logic with modern infrastructure.
