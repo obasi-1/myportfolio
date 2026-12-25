@@ -274,15 +274,15 @@ const TechStack = () => {
         onMouseLeave={() => setIsPaused(false)}
       >
         {/* Category Tabs + Arrows */}
-        <div className="flex items-center justify-between gap-4 border-b border-gray-200 dark:border-gray-800">
-          <div className="flex items-center gap-6 overflow-x-auto no-scrollbar">
+        <div className="flex items-end justify-between gap-4 border-b border-gray-200 dark:border-gray-800">
+          <div className="flex items-center gap-6 overflow-x-auto overflow-y-hidden no-scrollbar -mb-px">
             {STACK_CATEGORIES.map((category, index) => {
               const isActive = index === activeIndex;
               return (
                 <button
                   key={category.name}
                   onClick={() => setActiveIndex(index)}
-                  className={`whitespace-nowrap text-sm font-semibold pb-3.5 -mb-px border-b-2 transition-all duration-300 ${
+                  className={`whitespace-nowrap shrink-0 text-sm font-semibold pb-3.5 border-b-2 transition-all duration-300 ${
                     isActive
                       ? 'text-blue-600 dark:text-blue-400 border-blue-600 dark:border-blue-400'
                       : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-900 dark:hover:text-white'
@@ -294,7 +294,7 @@ const TechStack = () => {
             })}
           </div>
 
-          <div className="flex items-center gap-1 shrink-0 pb-2.5">
+          <div className="flex items-center gap-1 shrink-0 pb-2">
             <button
               onClick={handlePrev}
               aria-label="Previous stack category"
