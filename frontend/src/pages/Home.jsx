@@ -190,7 +190,7 @@ const Home = () => {
                   <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] group">
                     <svg
                       viewBox="0 0 200 200"
-                      className="w-full h-full drop-shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+                      className="w-full h-full drop-shadow-xl dark:drop-shadow-[0_0_28px_rgba(59,130,246,0.22)] transition-transform duration-500 group-hover:scale-[1.02]"
                       role="img"
                       aria-label="Obasi-sam Otei portrait"
                     >
@@ -198,26 +198,41 @@ const Home = () => {
                         <clipPath id="portrait-scallop">
                           <path d="M 68.2 23.3 A 40 40 0 0 1 131.8 23.3 A 40 40 0 0 1 176.7 68.2 A 40 40 0 0 1 176.7 131.8 A 40 40 0 0 1 131.8 176.7 A 40 40 0 0 1 68.2 176.7 A 40 40 0 0 1 23.3 131.8 A 40 40 0 0 1 23.3 68.2 A 40 40 0 0 1 68.2 23.3 Z" />
                         </clipPath>
+                        <radialGradient id="scallop-glow" cx="50%" cy="38%" r="60%">
+                          <stop offset="0%" stopColor="#1e3a5f" stopOpacity="0.85" />
+                          <stop offset="100%" stopColor="#090d16" stopOpacity="1" />
+                        </radialGradient>
                         <linearGradient id="scallop-border" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#9ca3af" stopOpacity="0.8" />
-                          <stop offset="50%" stopColor="#4b5563" stopOpacity="0.6" />
-                          <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.5" />
+                          <stop offset="0%" stopColor="#60a5fa" />
+                          <stop offset="50%" stopColor="#3b82f6" />
+                          <stop offset="100%" stopColor="#2563eb" />
                         </linearGradient>
                         <linearGradient id="photo-vignette" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="60%" stopColor="#000000" stopOpacity="0" />
-                          <stop offset="100%" stopColor="#000000" stopOpacity="0.35" />
+                          <stop offset="62%" stopColor="#050a14" stopOpacity="0" />
+                          <stop offset="100%" stopColor="#050a14" stopOpacity="0.45" />
                         </linearGradient>
                       </defs>
 
+                      {/* Base backdrop (visible behind a transparent PNG cutout) */}
                       <path
                         d="M 68.2 23.3 A 40 40 0 0 1 131.8 23.3 A 40 40 0 0 1 176.7 68.2 A 40 40 0 0 1 176.7 131.8 A 40 40 0 0 1 131.8 176.7 A 40 40 0 0 1 68.2 176.7 A 40 40 0 0 1 23.3 131.8 A 40 40 0 0 1 23.3 68.2 A 40 40 0 0 1 68.2 23.3 Z"
-                        className="fill-gray-200 dark:fill-[#111827]"
+                        className="fill-slate-100 dark:fill-[#090d16]"
                       />
-
-                      <image
-                        href="/profile.jpg"
+                      <rect
                         width="200"
                         height="200"
+                        fill="url(#scallop-glow)"
+                        clipPath="url(#portrait-scallop)"
+                        className="opacity-0 dark:opacity-100"
+                      />
+
+                      {/* Swap href to "/profile-cutout.png" once you add a transparent cutout */}
+                      <image
+                        href="/profile.jpg"
+                        x="-15"
+                        y="-10"
+                        width="230"
+                        height="230"
                         preserveAspectRatio="xMidYMid slice"
                         clipPath="url(#portrait-scallop)"
                       />
@@ -230,12 +245,12 @@ const Home = () => {
                         clipPath="url(#portrait-scallop)"
                       />
 
-                      {/* Thin gradient outline */}
+                      {/* Crisp blue outline */}
                       <path
                         d="M 68.2 23.3 A 40 40 0 0 1 131.8 23.3 A 40 40 0 0 1 176.7 68.2 A 40 40 0 0 1 176.7 131.8 A 40 40 0 0 1 131.8 176.7 A 40 40 0 0 1 68.2 176.7 A 40 40 0 0 1 23.3 131.8 A 40 40 0 0 1 23.3 68.2 A 40 40 0 0 1 68.2 23.3 Z"
                         fill="none"
                         stroke="url(#scallop-border)"
-                        strokeWidth="2"
+                        strokeWidth="2.4"
                         strokeLinejoin="round"
                       />
                     </svg>
