@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-const STACK_CATEGORIES = [
+export const STACK_CATEGORIES = [
   {
     name: 'Backend',
     tools: [
@@ -194,7 +194,7 @@ const STACK_CATEGORIES = [
   }
 ];
 
-const ToolTile = ({ tool }) => {
+export const ToolTile = ({ tool }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
