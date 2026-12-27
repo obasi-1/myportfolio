@@ -125,27 +125,27 @@ const Home = () => {
 
   return (
     <div>
-      <main className="max-w-7xl mx-auto px-6 md:px-8 pt-6 md:pt-12 pb-8">
+      <main className="max-w-7xl mx-auto px-6 md:px-8 pt-4 md:pt-12 pb-8">
         <ScrollReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
             
             <div className="lg:col-span-7 text-left">
-              <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-gray-900 dark:text-white mb-5 leading-[1.08] min-h-[115px] md:min-h-[145px]">
+              <h1 className="text-[2.05rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-gray-900 dark:text-white mb-4 md:mb-5 leading-[1.08] min-h-[108px] md:min-h-[145px]">
                 <TypewriterText text="Backend Software Engineer." delay={100} speed={50} /> <br/>
                 <span className="text-blue-600 dark:text-blue-500 border-b-4 border-blue-600 dark:border-blue-500">
                   <TypewriterText text="I engineer reliable systems." delay={1400} speed={50} />
                 </span>
               </h1>
 
-              <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-xl">
+              <p className="text-[15px] md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-3.5 md:mb-4 max-w-xl">
                 I build backend systems that <strong className="text-gray-900 dark:text-white font-semibold">hold up under pressure</strong>. Applying first-principles thinking from Chemical Engineering, I own architecture from schema to deployment—shipping reliable APIs and infrastructure built to last.
               </p>
 
-              <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-6">
+              <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-4 md:mb-6">
                 Python, Django, PostgreSQL, Docker, AI, and Automation
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm mb-7">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm mb-5 md:mb-7">
                 <span className="inline-flex items-center gap-2 font-semibold text-gray-900 dark:text-white">
                   <span className="relative flex h-2 w-2 shrink-0">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -158,24 +158,28 @@ const Home = () => {
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+              <div className="flex flex-row flex-wrap gap-2.5 sm:gap-3">
                 <Link 
                   to="/my-work" 
                   onClick={() => window.scrollTo(0, 0)}
-                  className="flex items-center justify-center gap-2 bg-blue-600 text-white px-7 py-3 rounded-xl font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-700 transition-all w-full sm:w-auto text-sm"
+                  className="inline-flex items-center justify-center gap-2 bg-blue-600 text-white px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-700 transition-all text-[13px] sm:text-sm whitespace-nowrap"
                 >
                   View my work
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                 </Link>
 
-                <Link to="/resume" onClick={() => window.scrollTo(0, 0)} className="flex items-center justify-center gap-2 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 px-7 py-3 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all w-full sm:w-auto text-sm">
+                <Link
+                  to="/resume"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className="inline-flex items-center justify-center gap-2 bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all text-[13px] sm:text-sm whitespace-nowrap"
+                >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                   Read my resume
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-end mt-6 lg:mt-0">
+            <div className="lg:col-span-5 flex flex-col items-center lg:items-end mt-2 lg:mt-0">
               <style>{`
                 @keyframes floating {
                   0%, 100% { transform: translateY(0px); }

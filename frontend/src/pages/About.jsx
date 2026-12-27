@@ -214,16 +214,16 @@ const About = () => {
   return (
     <div>
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-6 md:px-8 pt-10 md:pt-16 pb-14 md:pb-20">
+      <section className="max-w-7xl mx-auto px-6 md:px-8 pt-6 md:pt-16 pb-12 md:pb-20">
         <ScrollReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: Intro */}
-            <div className="lg:col-span-7">
-              <h1 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+            {/* Intro (sits below portrait on mobile, left on desktop) */}
+            <div className="lg:col-span-7 order-last lg:order-first">
+              <h1 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight mb-5 md:mb-6">
                 About Me
               </h1>
 
-              <div className="text-base md:text-[17px] text-gray-600 dark:text-gray-400 leading-relaxed space-y-4 mb-7 max-w-2xl">
+              <div className="text-[15px] md:text-[17px] text-gray-600 dark:text-gray-400 leading-relaxed space-y-4 mb-6 md:mb-7 max-w-2xl">
                 <p>
                   I am a Backend Software Engineer focused on designing and building reliable software systems that solve real-world problems. With a background in Chemical Engineering, I bring an analytical, first-principles approach to problem-solving and system development.
                 </p>
@@ -235,7 +235,7 @@ const About = () => {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-gray-400 mb-8">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-gray-400 mb-7 md:mb-8">
                 <span className="inline-flex items-center gap-2">
                   <svg className="w-4 h-4 text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -251,11 +251,11 @@ const About = () => {
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+              <div className="flex flex-row flex-wrap gap-2.5 sm:gap-3">
                 <Link
                   to="/resume"
                   onClick={() => window.scrollTo(0, 0)}
-                  className="inline-flex items-center justify-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-blue-700 transition-colors shadow-lg shadow-blue-900/20 w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 bg-blue-600 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-[13px] sm:text-sm hover:bg-blue-700 transition-colors shadow-lg shadow-blue-900/20 whitespace-nowrap"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -265,16 +265,16 @@ const About = () => {
                 <Link
                   to="/contact"
                   onClick={() => window.scrollTo(0, 0)}
-                  className="inline-flex items-center justify-center gap-2 bg-white dark:bg-[#14171c] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 px-6 py-3 rounded-xl font-bold text-sm hover:bg-gray-100 dark:hover:bg-[#1d222a] transition-colors w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 bg-white dark:bg-[#14171c] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-[13px] sm:text-sm hover:bg-gray-100 dark:hover:bg-[#1d222a] transition-colors whitespace-nowrap"
                 >
                   Get in touch
                 </Link>
               </div>
             </div>
 
-            {/* Right: Portrait */}
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
-              <div className="w-full max-w-[320px] sm:max-w-[340px]">
+            {/* Portrait (compact & top-left on mobile, right on desktop) */}
+            <div className="lg:col-span-5 order-first lg:order-last flex flex-col items-start lg:items-end">
+              <div className="w-full max-w-[190px] sm:max-w-[240px] lg:max-w-[340px]">
                 <div className="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-[#11151b] aspect-[4/4.6] shadow-xl group">
                   <img
                     src="/profile.jpg"
@@ -286,7 +286,7 @@ const About = () => {
                     }}
                   />
                 </div>
-                <p className="mt-3 text-center text-xs font-medium tracking-wide text-gray-500 dark:text-gray-400">
+                <p className="mt-2.5 text-left lg:text-center text-xs font-medium tracking-wide text-gray-500 dark:text-gray-400">
                   A Quiet Mind
                 </p>
               </div>
