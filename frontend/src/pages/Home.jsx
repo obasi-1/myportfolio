@@ -69,6 +69,49 @@ const Home = () => {
     }
   ];
 
+  const principles = [
+    {
+      title: "Auth is enforced at the API boundary.",
+      description:
+        "In Buildora and my Project Management Tool, protected routes, user sessions, and task actions run behind Django REST Framework and Simple JWT. Every request is verified on the server before queries ever reach PostgreSQL.",
+      icon: (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      )
+    },
+    {
+      title: "Schemas designed for integrity first.",
+      description:
+        "I structure normalized relational models before writing view logic, using PostgreSQL (on Neon) and SQLite depending on scale. In Trimly, link records, click analytics, and redirection rules are modeled cleanly so queries stay fast and predictable.",
+      icon: (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+        </svg>
+      )
+    },
+    {
+      title: "Systems modeled from first principles.",
+      description:
+        "Drawing from Chemical Engineering and process modeling in UniSim, I map inputs, constraints, and bottlenecks before writing code. Whether designing a REST contract or debugging a deployment pipeline, I trace how data moves through every step.",
+      icon: (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+      )
+    },
+    {
+      title: "Backend first, delivered end to end.",
+      description:
+        "Django and DRF APIs backed by PostgreSQL and documented with live Swagger/OpenAPI specs, paired with React and Vite frontends. Deployed across Render, Vercel, and Neon so builds hold up for real users—not just in local demos.",
+      icon: (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+        </svg>
+      )
+    }
+  ];
+
   const renderTechStack = (techStack) => {
     if (!techStack) return null;
     let stackArray = typeof techStack === 'string' ? techStack.split(',') : techStack;
@@ -263,50 +306,38 @@ const Home = () => {
         </div>
       </section>
 
+      {/* How I Build */}
       <section className="max-w-7xl mx-auto px-6 md:px-8 mt-14 md:mt-16 pt-16 md:pt-20 border-t border-gray-200 dark:border-gray-800">
-        <div className="text-center mb-12 md:mb-16">
-          <span className="text-blue-600 dark:text-blue-500 font-bold tracking-widest uppercase text-xs flex items-center justify-center gap-2 mb-4">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
-            EXPERTISE
+        <div className="mb-12 md:mb-14 max-w-xl">
+          <span className="block text-blue-600 dark:text-blue-500 font-bold tracking-widest uppercase text-xs mb-3">
+            HOW I BUILD
           </span>
-          <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight mb-4">What I Do</h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-sm md:text-base">
-            I engineer the server-side logic that powers modern applications. From complex relational databases to seamless API integrations, I build the invisible infrastructure that makes software reliable.
-          </p>
+          <h2 className="text-3xl md:text-4xl lg:text-[2.6rem] font-black text-gray-900 dark:text-white tracking-tight leading-[1.12]">
+            Four principles behind everything I ship.
+          </h2>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <div className="w-10 h-10 border border-gray-300 dark:border-gray-700 rounded-lg flex items-center justify-center mb-6">
-              <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" /></svg>
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Backend Architecture</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Designing scalable backend systems using Python and Django. Handling complex data relationships, user authentication, and core application logic.</p>
-          </div>
-          
-          <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <div className="w-10 h-10 border border-gray-300 dark:border-gray-700 rounded-lg flex items-center justify-center mb-6">
-              <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">API Engineering</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Building robust RESTful APIs using Django REST Framework. Ensuring secure, seamless data flow between databases, frontends, and third-party services.</p>
-          </div>
 
-          <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <div className="w-10 h-10 border border-gray-300 dark:border-gray-700 rounded-lg flex items-center justify-center mb-6">
-              <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-12">
+          {principles.map((item) => (
+            <div
+              key={item.title}
+              className="border-t border-gray-200 dark:border-gray-800 pt-7"
+            >
+              <div className="flex items-start gap-3.5">
+                <div className="shrink-0 mt-1 text-blue-600 dark:text-blue-500">
+                  {item.icon}
+                </div>
+                <div>
+                  <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white tracking-tight mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm md:text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Database Design</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Structuring normalized relational schemas in PostgreSQL and SQLite. Optimizing queries and ensuring long-term data integrity for production applications.</p>
-          </div>
-
-          <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <div className="w-10 h-10 border border-gray-300 dark:border-gray-700 rounded-lg flex items-center justify-center mb-6">
-              <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Process Modeling</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Applying chemical engineering principles to digital systems. Utilizing UniSim for process modeling, bridging quantitative analysis with software architecture.</p>
-          </div>
+          ))}
         </div>
       </section>
 
