@@ -39,11 +39,50 @@ const GitHubActivity = () => {
     const fetchContributions = async () => {
       try {
         setLoading(true);
-        const res = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`
-        );
-        if (!res.ok) throw new Error('Failed to load GitHub activity');
-        const json = await res.json();
+        const currentYear = String(new Date().getFullYear());
+
+        const [allRes, currentRes] = await Promise.all([
+          fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`, {
+            cache: 'no-store'
+          }),
+          fetch(
+            `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=${currentYear}`,
+            { cache: 'no-store' }
+          ).catch(() => null)
+        ]);
+
+        if (!allRes.ok) throw new Error('Failed to load GitHub activity');
+        const json = await allRes.json();
+
+        // Merge fresher current-year data if the ?y= endpoint has newer entries
+        if (currentRes && currentRes.ok) {
+          try {
+            const currentJson = await currentRes.json();
+            const byDate = new Map((json.contributions || []).map((d) => [d.date, d]));
+
+            (currentJson.contributions || []).forEach((d) => {
+              const existing = byDate.get(d.date);
+              if (
+                !existing ||
+                d.count > existing.count ||
+                (d.count === existing.count && (d.level || 0) > (existing.level || 0))
+              ) {
+                byDate.set(d.date, d);
+              }
+            });
+
+            json.contributions = Array.from(byDate.values());
+            json.total = {
+              ...json.total,
+              [currentYear]: Math.max(
+                json.total?.[currentYear] ?? 0,
+                currentJson.total?.[currentYear] ?? 0
+              )
+            };
+          } catch {
+            // Keep base response if the optional current-year payload fails to parse
+          }
+        }
 
         if (!isMounted) return;
 
@@ -119,10 +158,12 @@ const GitHubActivity = () => {
       }
     });
 
+    const computedTotal = yearDays.reduce((sum, d) => sum + d.count, 0);
+
     return {
       weeks: builtWeeks,
       monthLabels: labels,
-      yearTotal: data.total?.[selectedYear] ?? yearDays.reduce((sum, d) => sum + d.count, 0)
+      yearTotal: Math.max(data.total?.[selectedYear] ?? 0, computedTotal)
     };
   }, [data, selectedYear]);
 
@@ -231,7 +272,8 @@ const GitHubActivity = () => {
                           return <div key={dayIdx} className="w-[13px] h-[13px]" />;
                         }
 
-                        const level = Math.min(Math.max(day.level || 0, 0), 4);
+                        const level =
+                          day.count > 0 ? Math.max(1, Math.min(day.level || 1, 4)) : 0;
                         return (
                           <div
                             key={day.date}
